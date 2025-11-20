@@ -1,0 +1,583 @@
+/* ここから下に記載していく */
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    padding-top: 121px;
+    background-image: url(../img/bg.png);
+    background-size: 5%;
+}
+
+.wrapper {
+    max-width: 1200px;
+    margin: auto;
+}
+@media screen and (max-width: 950px) {
+    .wrapper {
+        width: 100%;
+    }
+    body {
+        padding-top: 50px;
+    }
+}
+
+/* ヘッダーのロゴとリンクを横並びに */
+.header {
+    display: flex;
+    position: fixed;
+    top: 0; /* 上部から配置の基準位置を決める */
+    left: 0; /* 左から配置の基準位置を決める */
+    width: 100%;
+    background-color: #fff;
+    z-index: 100;
+}
+
+.header_inner {
+    width: 1200px;
+    margin: auto;
+    display: flex;
+    justify-content: space-between;
+}
+
+
+/* ロゴの余白 クリックするのでpaddingのほうが大きくていいかな？ */
+.header_logo {
+    padding: 20px;
+}
+
+
+
+/* ヘッダーのリストを横並びに */
+.header_list {
+    display: flex;
+    justify-content: right;
+    align-items: center;
+    font-size: 21px;
+}
+
+/* ヘッダーのリストはクリックするのでpaddingのほうがいいか？ */
+.header_list li {
+    margin-top: 50px;
+    margin-bottom: 50px;
+    margin-right: 50px;
+}
+
+
+
+
+/* チェックボックスを非表示にする */
+.drawer_hidden {
+  display: none;
+}
+
+/* ハンバーガーアイコンの設置スペース */
+.drawer_open {
+  display: flex;
+  height: 60px;
+  width: 60px;
+  justify-content: flex-end;
+  align-items: center;
+  position: relative;
+  z-index: 100;/* 重なり順を一番上にする */
+  cursor: pointer;
+}
+
+/* ハンバーガーメニューのアイコン */
+.drawer_open span,
+.drawer_open span:before,
+.drawer_open span:after {
+  content: '';
+  display: block;
+  height: 3px;
+  width: 25px;
+  border-radius: 3px;
+  background: #333;
+  transition: 0.5s;
+  position: absolute;
+}
+
+/* 三本線の一番上の棒の位置調整 */
+.drawer_open span:before {
+  bottom: 8px;
+}
+
+/* 三本線の一番下の棒の位置調整 */
+.drawer_open span:after {
+  top: 8px;
+}
+
+/* アイコンがクリックされたら真ん中の線を透明にする */
+#drawer_input:checked ~ .drawer_open span {
+  background: rgba(255, 255, 255, 0);
+}
+
+/* アイコンがクリックされたらアイコンが×印になように上下の線を回転 */
+#drawer_input:checked ~ .drawer_open span::before {
+  bottom: 0;
+  transform: rotate(45deg);
+}
+
+#drawer_input:checked ~ .drawer_open span::after {
+  top: 0;
+  transform: rotate(-45deg);
+}
+  
+/* メニューのデザイン*/
+.nav_content {
+  width: 30%;
+  height: 100%;
+  position: fixed;
+  top: 0;
+  left: 100%; /* メニューを画面の外に飛ばす */
+  z-index: 99;
+  background: #fff;
+  transition: .5s;
+  display: flex;
+  justify-content: flex-end;
+}
+
+/* アイコンがクリックされたらメニューを表示 */
+#drawer_input:checked ~ .nav_content {
+  left: 70%;/* メニューを画面に入れる */
+}
+
+.nav {
+    display: none;
+}
+
+
+.nav_list {
+    display: flex;
+    flex-direction: column;
+    margin-top: 74px;
+    font-size: 5cqw;
+    width: 100%;
+}
+
+.nav_list li {
+    margin: 20px;
+}
+
+
+@media screen and (max-width: 950px) {
+    .header_inner {
+        width: 100%;
+    }
+
+    .header_logo img {
+        width: 40%;
+    }
+    .header_list {
+        display: none;
+    }
+    .nav {
+        display: flex;
+        margin-left: auto;
+    }
+}
+
+/* リンクで飛んだ時にヘッダーの高さ分位置を下げる */
+#top,#about,#course,#news,#access,#contact {
+    scroll-margin-top: 121px;
+}
+
+/* トップ画像 */
+.top {
+    min-height: 500px;
+    width: 100%;
+    background-image: url(../img/mainbg.png);
+    background-size: cover;
+    background-position: center;
+    color: white;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-direction: column;
+    margin: auto;
+}
+
+.top h1 {
+    font-size: 48px;
+    padding-bottom: 15px;
+    font-weight: bold;
+}
+
+.top p {
+    font-size: 32px;
+    padding-top: 15px;
+}
+
+
+/* 各コンテンツの共通設定 */
+.main-content {
+    background-color: #fff;
+}
+
+.main-content h2 {
+    font-size: 24px;
+    font-weight: bold;
+    color: gold;
+    margin-bottom: 30px;
+}
+.main-content h3 {
+    font-size: 18px;
+    margin-bottom: 60px;
+}
+
+.main-content h4 {
+    font-size: 16px;
+    margin-top: 30px;
+    margin-bottom: 24px;
+}
+
+.main-content p {
+    font-size: 16px;
+    margin: 10px;
+}
+
+.space {
+    height: 30px;
+}
+
+.text-content {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-direction: column;
+}
+
+/* ABOUTの設定 */
+.about .text-content {
+    margin-bottom: 80px;
+}
+
+.slide-container {
+    display: flex;
+    align-items: center;
+    overflow: hidden;
+}
+
+.slide-wrapper {
+  display: flex;
+  animation: slide-flow 20s infinite linear 1s both;
+}
+
+.slide{
+  width: 300px;
+  object-fit: cover;
+  border: 1px solid #ddd;
+}
+
+@keyframes slide-flow {
+     0% {transform: translateY(0);}
+ 100% {transform: translateX(-100%);}
+}
+
+/* COURSEの設定 */
+.course h2 {
+    color: black;
+}
+
+.text-content {
+    padding-top: 60px;
+    margin-bottom: 60px;
+}
+
+.box-content {
+    display: flex;
+    flex-wrap: wrap;
+    background-color: #fafafa;
+}
+
+
+.box-img {
+    width: 50%;
+}
+
+.box-img img {
+    width: 100%;
+    vertical-align: top;
+}
+
+.box-text,
+.box-text-left {
+    width: 50%;
+    display: flex;
+    justify-content: center;
+    flex-direction: column;
+}
+
+.box-text-left {
+    align-items: flex-end;
+}
+
+.box-text h2 {
+    margin-left: 50px;
+    width: 430px;
+}
+
+.box-text-left h2 {
+    margin-right: 50px;
+    width: 430px;
+}
+
+.box-text p {
+    margin-left: 50px;
+    width: 430px;
+    white-space: nowrap;
+}
+
+.box-text-left p {
+    margin-right: 50px;
+    width: 430px;
+    text-align: left;
+}
+
+@media screen and (max-width: 950px) {
+    .box-content {
+        flex-direction: column;
+        justify-content: center;
+    }
+    .box-content h2,
+    .box-content p {
+        width: 100%;
+        margin: 10px auto;
+    }
+    .box-img {
+        display: none;
+    }
+    .box-text,
+    .box-text-left {
+        align-items: center;
+        width: 480px;
+        margin: 30px auto;
+    }
+}
+
+/* NEWSの設定 */
+.news h3 {
+    margin-bottom: 0;
+}
+
+.news-content {
+    display: flex;
+    justify-content: center;
+}
+
+.news-box {
+    margin: 0 15px;
+    transition: 0.5s;
+}
+
+.news-box:hover {
+    background-color: #eeeeee;
+    transition: 0.5s;
+}
+
+.news-content p {
+    font-size: 12px;
+    margin-left: 0;
+}
+
+@media screen and (max-width: 950px) {
+    .news-content {
+        flex-direction: column;
+    }
+    .news-box {
+        display: flex;
+        flex-direction: column;
+        width: 256px;
+        margin: 0 auto;
+    }
+}
+
+.more {
+    display: flex;
+    justify-content: center;
+    margin: 60px;
+}
+
+/* ACCESSの設定 */
+.map iframe {
+    width: 100%;
+}
+
+.access {
+    background-color: #fafafa;
+}
+
+.access h2 {
+    color: black;
+    padding-top: 60px;
+}
+
+.access h3 {
+    margin: 0;
+}
+
+.access-info {
+    margin-top: 60px;
+    margin-left: auto;
+    margin-right: auto;
+    max-width: 600px;
+    padding-bottom: 30px;
+}
+.access-info dl {
+    display: flex;
+    width: 100%;
+    padding-bottom: 30px;
+}
+
+.access-info dl dt {
+    width: 100px;
+}
+
+.access-info dl dd {
+    width: 400px;
+    margin-left: 50px;
+}
+
+/* CONTACTの設定 */
+.contact .text-content {
+    padding-bottom: 10px;
+}
+
+form {
+    width: 640px;
+    margin: 0 auto;
+    border-top: 1px solid #bfbfbf;
+}
+
+.form-content {
+    display: grid;
+    grid-template-columns: 240px 1fr;
+    width: 640px;
+    border-bottom: 1px solid #bfbfbf;
+}
+
+.form-content-label {
+    display: flex;
+    align-items: center;
+}
+
+label {
+    grid-column: 1/2;
+    height: 36px;
+    display: flex;
+    align-items: center;
+    margin-left: 16px;
+    margin-right: 64px;
+    font-size: 16px;
+    white-space: nowrap;
+}
+
+input {
+    grid-column: 2/3;
+}
+
+.checkbox {
+    grid-column: 2/3;
+    display: flex;
+}
+
+.checkbox label {
+    height: 16px;
+    margin: 12px;
+}
+
+.textbox {
+    margin: 8px;
+    height: 36px;
+    width: 328px;
+}
+
+.grid2 {
+    grid-column: 2/3;
+    border-left: 1px solid #bfbfbf;
+}
+
+.textarea {
+    width: 328px;
+    height: 150px;
+    margin: 8px;
+}
+
+.submit {
+    display: flex;
+    justify-content: center;
+    margin-top: 30px;
+    padding-bottom: 140px;
+}
+
+.btn {
+    
+    width: 300px;
+    height: 60px;
+    background-color: #ffd61a;
+    border: none;
+    font-size: 24px;
+    color: white;
+    transition: 0.5s;
+}
+
+.btn:hover {
+    background-color: #ffe77a;
+    transition: 0.5s;
+}
+
+a {
+    text-decoration: none;
+    color: black;
+    transition: 0.5s;
+}
+
+a:hover {
+    color: blue;
+    transition: 0.5s;
+}
+
+
+@keyframes sheen {
+  0% {
+    transform: skewY(-45deg) translateX(0);
+  }
+  100% {
+    transform: skewY(-45deg) translateX(12.5em);
+  }
+}
+
+
+
+@media screen and (max-width: 950px) {
+    form {
+        width: 480px;
+    }
+    .form-content {
+        display: flex;
+        flex-direction: column;
+        width: 480px;
+        border: 1px solid #bfbfbf;
+        border-top: none;
+    }
+    .grid2 {
+        border: none;
+    }
+    .checkbox {
+        width: 480px;
+    }
+}
+
+/* フッター */
+
+footer {
+    font-size: 16px;
+    background-color: #707070;
+    color: white;
+}
+
+.footer-text {
+    padding-top: 30px;
+    padding-bottom: 30px;
+    text-align: center;
+}
